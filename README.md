@@ -1,5 +1,7 @@
 # CadenceLock (Lite) — Keystroke Rhythm Authenticator
 
+**[Live Demo → shoryajainindia.github.io/scriptwars-cadence-lock](https://shoryajainindia.github.io/scriptwars-cadence-lock/)**
+
 > **Script Wars 2026 · Task #01 (100 pts)**  
 > A pure-frontend biometric vault that authenticates **how** you type a passphrase — not just **what** you type — using high-resolution `performance.now()` inter-key flight timings.
 
