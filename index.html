@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadenceLock (Lite) — Keystroke Rhythm Authenticator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/backdrop.js" defer></script>
+</head>
+<body data-state="idle">
+  <!-- Sunlit pearl & holographic glass studio backdrop -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+    <div class="ambient-orb orb-coral"></div>
+    <div class="ambient-orb orb-core"></div>
+
+    <!-- Crisp geometric concentric blueprint rings -->
+    <svg class="ambient-blueprint" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="bpFade" cx="50%" cy="46%" r="54%">
+          <stop class="bp-stop-1" offset="0%" stop-color="#2563eb" stop-opacity="0.16" />
+          <stop class="bp-stop-2" offset="65%" stop-color="#4f46e5" stop-opacity="0.06" />
+          <stop class="bp-stop-3" offset="100%" stop-color="#4f46e5" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="prismGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop class="prism-a-stop-1" offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+          <stop class="prism-a-stop-2" offset="50%" stop-color="#bae6fd" stop-opacity="0.32" />
+          <stop class="prism-a-stop-3" offset="100%" stop-color="#c7d2fe" stop-opacity="0.18" />
+        </linearGradient>
+        <linearGradient id="prismGradB" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop class="prism-b-stop-1" offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+          <stop class="prism-b-stop-2" offset="55%" stop-color="#a7f3d0" stop-opacity="0.28" />
+          <stop class="prism-b-stop-3" offset="100%" stop-color="#e0e7ff" stop-opacity="0.16" />
+        </linearGradient>
+      </defs>
+      <circle cx="720" cy="410" r="240" fill="none" stroke="url(#bpFade)" stroke-width="1" />
+      <circle cx="720" cy="410" r="370" fill="none" stroke="url(#bpFade)" stroke-width="1" stroke-dasharray="6 10" />
+      <circle cx="720" cy="410" r="510" fill="none" stroke="url(#bpFade)" stroke-width="0.9" />
+      <circle cx="720" cy="410" r="650" fill="none" stroke="url(#bpFade)" stroke-width="0.8" stroke-dasharray="3 14" />
+      <line class="bp-axis" x1="720" y1="40" x2="720" y2="860" stroke="#3b82f6" stroke-opacity="0.06" stroke-width="1" />
+      <line class="bp-axis" x1="120" y1="410" x2="1320" y2="410" stroke="#3b82f6" stroke-opacity="0.06" stroke-width="1" />
+      <!-- Subtle floating glass prism accents -->
+      <polygon class="prism-float prism-a" points="160,150 225,112 248,186 184,216" fill="url(#prismGradA)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" />
+      <polygon class="prism-float prism-b" points="1240,190 1306,158 1288,236 1222,250" fill="url(#prismGradB)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" />
+      <polygon class="prism-float prism-c" points="1180,710 1244,672 1272,738 1206,770" fill="url(#prismGradA)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" />
+    </svg>
+
+    <!-- Live full-width Biometric Rhythm Pulse / Harmonic Ribbon Canvas -->
+    <canvas id="rhythm-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="1" />
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0.35" />
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="17" fill="none" stroke="url(#brandGrad)" stroke-width="2" />
+          <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 3" />
+          <rect x="13" y="18" width="2.4" height="6" rx="1.2" fill="currentColor" />
+          <rect x="17.2" y="12" width="2.4" height="16" rx="1.2" fill="currentColor" />
+          <rect x="21.4" y="15" width="2.4" height="10" rx="1.2" fill="currentColor" />
+          <rect x="25.6" y="17" width="2.4" height="6" rx="1.2" fill="currentColor" />
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <span class="brand-title">CadenceLock</span>
+            <span class="brand-pill">Lite</span>
+          </div>
+          <p class="brand-subtitle">Keystroke Rhythm Authenticator</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn is-active" data-theme-choice="purple" aria-pressed="true">Purple</button>
+          <button type="button" class="theme-btn" data-theme-choice="burgundy" aria-pressed="false">Burgundy</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Light</button>
+        </div>
+        <output id="vault-status-chip" class="status-chip" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="vault-status-text">IDLE</span>
+        </output>
+        <button id="btn-reset-profile" type="button" class="btn-ghost btn-sm" hidden>
+          Reset Profile
+        </button>
+      </div>
+    </header>
+
+    <main class="console-grid">
+      <!-- Primary Column: 3D Glassmorphic Biometric Vault Card -->
+      <section class="glass-card vault-card" id="vault-card" aria-label="Biometric Vault Authenticator">
+        <div class="card-rim" aria-hidden="true"></div>
+
+        <!-- Sculptural Precision Mechanical Biometric Dial & Padlock Core -->
+        <div class="vault-hero">
+          <div class="vault-ring-stage" aria-hidden="true">
+            <div class="ring-halo"></div>
+            <div class="ring-bezel-outer"></div>
+            <div class="ring-bezel-dashed"></div>
+
+            <!-- Concentric calibrated tick-mark ring & dashed vernier arcs -->
+            <svg class="vault-dial-ticks" viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="dialBezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop class="dial-stop-1" offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop class="dial-stop-2" offset="50%" stop-color="#cbd5e1" stop-opacity="0.45" />
+                  <stop class="dial-stop-3" offset="100%" stop-color="#94a3b8" stop-opacity="0.35" />
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="95" fill="none" stroke="url(#dialBezelGrad)" stroke-width="1.2" />
+              <circle cx="100" cy="100" r="89" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="3.5" stroke-dasharray="1.2 8.12" />
+              <circle cx="100" cy="100" r="89" fill="none" stroke="currentColor" stroke-opacity="0.48" stroke-width="5.5" stroke-dasharray="1.6 45.0" />
+              <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" />
+            </svg>
+
+            <svg class="vault-vernier-arcs" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="28 18 10 22" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="63" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="12 10 4 12" stroke-linecap="round" />
+            </svg>
+
+            <svg class="vault-progress-svg" viewBox="0 0 180 180">
+              <circle class="progress-track" cx="90" cy="90" r="78" />
+              <circle id="vault-progress-arc" class="progress-arc" cx="90" cy="90" r="78" />
+            </svg>
+
+            <div class="vault-core-lens">
+              <div class="lens-sheen" aria-hidden="true"></div>
+              <svg class="padlock-svg" viewBox="0 0 64 64" width="54" height="54">
+                <defs>
+                  <linearGradient id="lockBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop class="lock-body-stop-1" offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                    <stop class="lock-body-stop-2" offset="48%" stop-color="#f1f5f9" stop-opacity="0.88" />
+                    <stop class="lock-body-stop-3" offset="100%" stop-color="#dbeafe" stop-opacity="0.72" />
+                  </linearGradient>
+                  <linearGradient id="lockShackleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="1" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.65" />
+                  </linearGradient>
+                  <linearGradient id="lockSheenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Animated mechanical shackle -->
+                <g class="padlock-shackle-group">
+                  <path
+                    class="padlock-shackle"
+                    d="M21 28 V20 a11 11 0 0 1 22 0 v8"
+                    fill="none"
+                    stroke="url(#lockShackleGrad)"
+                    stroke-width="4.6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M23.2 26 V20 a8.8 8.8 0 0 1 11.4 -8.4"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity="0.55"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <!-- Padlock chassis -->
+                <rect
+                  class="padlock-body"
+                  x="13"
+                  y="27"
+                  width="38"
+                  height="27"
+                  rx="8"
+                  fill="url(#lockBodyGrad)"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                />
+                <!-- Glass specular top chamfer -->
+                <rect
+                  x="16"
+                  y="29.5"
+                  width="32"
+                  height="9"
+                  rx="4.5"
+                  fill="url(#lockSheenGrad)"
+                />
+                <!-- Subtle precision rivet dots -->
+                <circle cx="18.5" cy="48.5" r="1.1" fill="currentColor" fill-opacity="0.35" />
+                <circle cx="45.5" cy="48.5" r="1.1" fill="currentColor" fill-opacity="0.35" />
+                <!-- Keyhole core -->
+                <circle class="padlock-keyhole" cx="32" cy="39" r="3.8" fill="currentColor" />
+                <path class="padlock-keyhole" d="M30.4 41.2 h3.2 l1.1 6.8 h-5.4 z" fill="currentColor" />
+                <circle cx="32" cy="38.2" r="1.2" fill="#ffffff" fill-opacity="0.6" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="vault-hero-readout">
+            <output id="hero-score-output" class="hero-metric" aria-live="polite">READY</output>
+            <p id="hero-sub-output" class="hero-caption">Enroll 3 rhythmic reps to forge your cadence key.</p>
+          </div>
+        </div>
+
+        <!-- Segmented Mode Switcher: Enroll / Unlock -->
+        <div class="mode-switcher" role="tablist" aria-label="Vault mode">
+          <div class="mode-thumb" id="mode-thumb" aria-hidden="true"></div>
+          <button
+            type="button"
+            role="tab"
+            id="tab-enroll"
+            class="mode-tab"
+            aria-selected="true"
+            aria-controls="panel-enroll"
+          >
+            Enroll Profile
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-unlock"
+            class="mode-tab"
+            aria-selected="false"
+            aria-controls="panel-unlock"
+          >
+            Unlock Vault
+          </button>
+        </div>
+
+        <!-- Shared Inline Toast / Paste-Block Announcer -->
+        <output id="toast-banner" class="toast-banner" data-tone="info" aria-live="polite" hidden></output>
+
+        <!-- ENROLL PANEL -->
+        <section id="panel-enroll" class="vault-panel" role="tabpanel" aria-labelledby="tab-enroll">
+          <div class="rep-tracker" aria-label="Enrollment progress">
+            <div class="rep-step" id="rep-step-1" data-rep-state="active">
+              <span class="rep-dot">1</span>
+              <span class="rep-label">Rep 1</span>
+            </div>
+            <div class="rep-connector" id="rep-conn-1" aria-hidden="true"></div>
+            <div class="rep-step" id="rep-step-2" data-rep-state="pending">
+              <span class="rep-dot">2</span>
+              <span class="rep-label">Rep 2</span>
+            </div>
+            <div class="rep-connector" id="rep-conn-2" aria-hidden="true"></div>
+            <div class="rep-step" id="rep-step-3" data-rep-state="pending">
+              <span class="rep-dot">3</span>
+              <span class="rep-label">Rep 3</span>
+            </div>
+            <output id="rep-counter-output" class="rep-counter">Rep 1/3</output>
+          </div>
+
+          <div id="enroll-target-strip" class="phrase-strip" hidden>
+            <span class="strip-label">Matching phrase</span>
+            <code id="enroll-target-text" class="strip-phrase"></code>
+            <button type="button" id="btn-enroll-restart" class="link-btn">Start over</button>
+          </div>
+
+          <form id="enroll-form" class="vault-form" novalidate>
+            <label for="enroll-input" class="field-label">
+              <span id="enroll-input-label">Choose a passphrase (4–64 characters)</span>
+              <span class="field-hint">Type naturally · No paste</span>
+            </label>
+
+            <div class="input-shell">
+              <input
+                id="enroll-input"
+                type="text"
+                class="vault-input"
+                placeholder="e.g. script wars 2026"
+                minlength="4"
+                maxlength="64"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-describedby="enroll-telemetry"
+              >
+              <button
+                type="button"
+                class="input-icon-btn"
+                id="btn-toggle-enroll-mask"
+                aria-label="Hide passphrase characters"
+                aria-pressed="false"
+                title="Show or hide passphrase"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="enroll-telemetry" class="telemetry-strip">
+              <span>Chars: <output id="enroll-chars">0</output></span>
+              <span>Gaps: <output id="enroll-gaps">0</output></span>
+              <span>Sync: <output id="enroll-sync" class="sync-pill">OK</output></span>
+              <span>Time: <output id="enroll-elapsed">0ms</output></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-enroll-submit" class="btn-primary">
+                Record Rep 1/3
+              </button>
+              <button type="button" id="btn-enroll-clear" class="btn-secondary">
+                Clear
+              </button>
+            </div>
+          </form>
+
+          <p class="helper-note">
+            Tip: Holding <strong>Shift</strong> for capitals never logs an extra timestamp, and
+            <strong>Backspace</strong> trims the matching timestamp cleanly.
+          </p>
+        </section>
+
+        <!-- UNLOCK PANEL -->
+        <section id="panel-unlock" class="vault-panel" role="tabpanel" aria-labelledby="tab-unlock" hidden>
+          <div id="unlock-empty-state" class="empty-callout">
+            <p class="empty-title">No enrolled rhythm profile yet</p>
+            <p class="empty-desc">Complete 3 quick repetitions in Enroll Profile first to calibrate your keystroke template.</p>
+            <button type="button" id="btn-go-enroll" class="btn-secondary btn-sm">Go to Enroll</button>
+          </div>
+
+          <div id="unlock-active-area" hidden>
+            <div class="phrase-strip">
+              <span class="strip-label">Enrolled phrase</span>
+              <code id="unlock-target-text" class="strip-phrase"></code>
+              <button type="button" id="btn-toggle-target" class="link-btn" aria-pressed="true">Hide</button>
+            </div>
+
+            <form id="unlock-form" class="vault-form" novalidate>
+              <label for="unlock-input" class="field-label">
+                <span>Type passphrase to authenticate</span>
+                <span class="field-hint">Exact text + rhythm</span>
+              </label>
+
+              <div class="input-shell">
+                <input
+                  id="unlock-input"
+                  type="password"
+                  class="vault-input"
+                  placeholder="Type your passphrase..."
+                  maxlength="64"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-describedby="unlock-telemetry"
+                >
+                <button
+                  type="button"
+                  class="input-icon-btn"
+                  id="btn-toggle-unlock-mask"
+                  aria-label="Show passphrase characters"
+                  aria-pressed="false"
+                  title="Show or hide passphrase"
+                >
+                  <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </button>
+              </div>
+
+              <div id="unlock-telemetry" class="telemetry-strip">
+                <span>Chars: <output id="unlock-chars">0</output></span>
+                <span>Gaps: <output id="unlock-gaps">0</output></span>
+                <span>Sync: <output id="unlock-sync" class="sync-pill">OK</output></span>
+                <span>Time: <output id="unlock-elapsed">0ms</output></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-unlock-submit" class="btn-primary">
+                  Authenticate
+                </button>
+                <button type="button" id="btn-unlock-clear" class="btn-secondary">
+                  Clear
+                </button>
+              </div>
+            </form>
+
+            <!-- Live Verdict Banner -->
+            <output id="verdict-banner" class="verdict-banner" data-verdict="idle" aria-live="polite" hidden>
+              <div class="verdict-head">
+                <span id="verdict-stamp" class="verdict-stamp">UNLOCKED</span>
+                <span id="verdict-score" class="verdict-score">0.0%</span>
+              </div>
+              <p id="verdict-detail" class="verdict-detail"></p>
+              <div class="verdict-meta">
+                <span id="verdict-mode-pill" class="meta-pill">Strict ms</span>
+                <span id="verdict-threshold-pill" class="meta-pill">Need ≥ 70%</span>
+                <span id="verdict-tempo-pill" class="meta-pill">1.00× tempo</span>
+              </div>
+            </output>
+          </div>
+        </section>
+      </section>
+
+      <!-- Secondary Column: Live Equalizer, Scoring Controls & Attempt History -->
+      <div class="telemetry-column">
+        <!-- 3D Equalizer-Style Live Visual Cadence Bar -->
+        <section class="glass-card cadence-card" aria-labelledby="cadence-heading">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="section-header">
+            <div>
+              <h2 id="cadence-heading" class="section-title">Live Cadence Waveform</h2>
+              <p id="cadence-subtitle" class="section-subtitle">
+                Inter-key flight times in milliseconds (<code>performance.now()</code>)
+              </p>
+            </div>
+            <div class="legend" aria-label="Waveform legend">
+              <span class="legend-item"><i class="swatch swatch-expected"></i>Expected</span>
+              <span class="legend-item"><i class="swatch swatch-match"></i>Match</span>
+              <span class="legend-item"><i class="swatch swatch-warn"></i>Close</span>
+              <span class="legend-item"><i class="swatch swatch-miss"></i>Miss</span>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-chip">
+              <span class="stat-label">Avg Gap</span>
+              <output id="stat-avg-gap" class="stat-value">—</output>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Total Flight</span>
+              <output id="stat-total-ms" class="stat-value">—</output>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Tempo Ratio</span>
+              <output id="stat-tempo" class="stat-value">—</output>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Comparison</span>
+              <output id="stat-mode" class="stat-value">Strict ms</output>
+            </div>
+          </div>
+
+          <div class="cadence-stage" id="cadence-stage">
+            <div class="cadence-guides" aria-hidden="true">
+              <span id="guide-max" class="guide-label">400ms</span>
+              <span id="guide-mid" class="guide-label">200ms</span>
+              <span id="guide-min" class="guide-label">0ms</span>
+            </div>
+            <div id="cadence-bars" class="cadence-bars" role="img" aria-label="Cadence comparison equalizer bars">
+              <div class="cadence-empty">
+                Start typing a passphrase to see your live inter-key rhythm bars extrude in real time.
+              </div>
+            </div>
+          </div>
+
+          <output id="cadence-focus-readout" class="focus-readout" aria-live="polite">
+            Hover or focus any bar to inspect exact expected ms, actual ms, delta, and pair score.
+          </output>
+        </section>
+
+        <!-- Controls Row: Scoring Mode Toggle + Tolerance Slider -->
+        <section class="glass-card controls-card" aria-labelledby="controls-heading">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="section-header compact">
+            <h2 id="controls-heading" class="section-title">Scoring Engine Controls</h2>
+            <span class="badge-live">Live Re-Score</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label" id="scoring-mode-label">Comparison Mode</span>
+              <output id="scoring-mode-hint" class="control-hint">Exact millisecond gaps</output>
+            </div>
+            <div class="scoring-toggle" role="group" aria-labelledby="scoring-mode-label">
+              <button
+                type="button"
+                id="btn-mode-strict"
+                class="toggle-btn"
+                data-mode="strict"
+                aria-pressed="true"
+              >
+                Strict ms Mode
+              </button>
+              <button
+                type="button"
+                id="btn-mode-normalized"
+                class="toggle-btn"
+                data-mode="normalized"
+                aria-pressed="false"
+              >
+                Normalized Rhythm
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="tolerance-slider" class="control-label">Tolerance Slider</label>
+              <output id="tolerance-output" for="tolerance-slider" class="tolerance-readout">
+                Balanced · Required Match: 70% (±30% tolerance)
+              </output>
+            </div>
+            <div class="slider-wrap">
+              <input
+                id="tolerance-slider"
+                type="range"
+                min="50"
+                max="90"
+                step="1"
+                value="70"
+                class="vault-slider"
+                aria-describedby="tolerance-output"
+              >
+              <div class="slider-presets" aria-label="Tolerance presets">
+                <button type="button" class="preset-btn" data-threshold="50">Relaxed 50%</button>
+                <button type="button" class="preset-btn" data-threshold="70">Balanced 70%</button>
+                <button type="button" class="preset-btn" data-threshold="85">Strict 85%</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Attempt History Log (Last 5 Unlock Attempts) -->
+        <section class="glass-card history-card" aria-labelledby="history-heading">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="section-header compact">
+            <div>
+              <h2 id="history-heading" class="section-title">Recent Unlock Attempts</h2>
+              <p class="section-subtitle">Last 5 attempts persisted locally</p>
+            </div>
+            <button type="button" id="btn-clear-history" class="btn-ghost btn-sm" hidden>
+              Clear Log
+            </button>
+          </div>
+
+          <div id="history-empty" class="history-empty">
+            No unlock attempts recorded yet.
+          </div>
+
+          <ul id="history-list" class="history-list" aria-label="Last 5 unlock attempts" hidden></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-note">
+      <span>100% local in-browser processing</span>
+      <span aria-hidden="true">·</span>
+      <span>Zero external requests</span>
+      <span aria-hidden="true">·</span>
+      <span>High-res <code>performance.now()</code> timing</span>
+      <span aria-hidden="true">·</span>
+      <span>Script Wars 2026 · Task #01</span>
+    </footer>
+  </div>
+</body>
+</html>
