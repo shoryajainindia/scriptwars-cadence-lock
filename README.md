@@ -146,12 +146,11 @@ If `localStorage` is unavailable (e.g., restricted private-browsing contexts), `
 
 ## Screenshots
 
-> Add captures of the live console before final submission:
+![CadenceLock — Biometric Vault (Purple · Black · White Theme)](./screenshots/preview.png)
 
-- **Idle / Enrollment View (`Rep 1/3 → 3/3`):** `![Enrollment View](docs/screenshot-enroll.png)`
-- **Unlock Success (`UNLOCKED` emerald vault + lifted shackle + dual-bar waveform):** `![Unlocked State](docs/screenshot-unlocked.png)`
-- **Unlock Rejected (`DENIED` crimson vault + delta tooltips + history log):** `![Denied State](docs/screenshot-denied.png)`
-- **Mobile Layout (`<= 600px`):** `![Mobile View](docs/screenshot-mobile.png)`
+*Live capture from `https://shoryajainindia.github.io/scriptwars-cadence-lock/` showing the precision mechanical dial SVG, live harmonic wave `<canvas>` backdrop, and real-time `performance.now()` equalizer cadence bars (`c→a 122ms`, `a→d 123ms`, `d→e 122ms`).*
+
+> **Try it live:** Enroll any 4–64 character passphrase 3 consecutive times, switch between **Strict ms Mode** and **Normalized Rhythm Mode**, drag the tolerance slider to watch live re-scoring, or toggle between **Purple · Black · White**, **Burgundy · Black**, and **Light** themes.
 
 ---
 
